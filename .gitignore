@@ -1,0 +1,23 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.development.example
+!.env.production.example
+
+# Dependencies, generated output, and logs
+node_modules/
+coverage/
+dist/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local data and editor/OS files
+data/
+uploads/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

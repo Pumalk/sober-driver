@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101713">
+    <meta name="description" content="Заказ трезвого водителя в Улан-Удэ. Заявки, статусы поездки и кабинеты операторов.">
+    <title>Трезвый водитель — Улан-Удэ</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" data-view="home" aria-label="На главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <path d="M17 42 21 6m10 36L27 6" />
+              <path d="M24 10v6m0 7v6m0 7v6" />
+            </svg>
+          </span>
+          <span><strong>Трезвый водитель</strong><small>Улан-Удэ</small></span>
+        </a>
+        <span class="prototype-tag">СЕРВИС ЗАКАЗА ВОДИТЕЛЯ</span>
+        <button class="menu-button" id="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+          <button class="nav-link active" type="button" data-view="home">Заказать</button>
+          <button class="nav-link" type="button" data-view="driver">Кабинет водителя</button>
+          <button class="nav-link" type="button" data-view="admin">Операции</button>
+        </nav>
+      </header>
+
+      <main id="app" tabindex="-1"></main>
+
+      <footer class="footer">
+        <span>Трезвый водитель · Улан-Удэ</span>
+        <span><a href="privacy.html">Политика конфиденциальности</a> · <a href="consent.html">Согласие на обработку данных</a> · <a href="terms.html">Условия оказания услуг</a></span>
+      </footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

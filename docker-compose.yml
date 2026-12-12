@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sober_driver}
+      POSTGRES_USER: ${POSTGRES_USER:-sober}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sober} -d ${POSTGRES_DB:-sober_driver}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-sober}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-sober_driver}
+      DATABASE_SSL: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "0.0.0.0:${APP_PORT:-8000}:3000"
+
+volumes:
+  postgres_data:
